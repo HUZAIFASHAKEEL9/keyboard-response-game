@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCI Lab 1 — Keyboard Response</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="noise"></div>
+
+    <div class="header-bar">
+        <span class="lab-tag">HCI LAB 01</span>
+        <span class="session-id" id="sessionId">SESSION —</span>
+        <span class="status-dot"></span>
+    </div>
+
+    <div class="container">
+        <div class="title-block">
+            <h1>KEYBOARD<br><em>RESPONSE</em></h1>
+            <p class="subtitle">Categorize the stimulus as fast as possible</p>
+        </div>
+
+        <div class="key-legend">
+            <div class="key-hint">
+                <kbd>A</kbd>
+                <span>Letters</span>
+            </div>
+            <div class="divider-line"></div>
+            <div class="key-hint">
+                <kbd>L</kbd>
+                <span>Numbers</span>
+            </div>
+        </div>
+
+        <div class="stimulus-area">
+            <div class="corner tl"></div>
+            <div class="corner tr"></div>
+            <div class="corner bl"></div>
+            <div class="corner br"></div>
+            <div class="stimulus-box" id="stimulusBox">
+                <span id="stimulus">?</span>
+            </div>
+            <div class="feedback" id="feedback"></div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-label">TRIALS</span>
+                <span class="stat-value" id="trials">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">CORRECT</span>
+                <span class="stat-value" id="correct">0</span>
+            </div>
+            <div class="stat-card accent">
+                <span class="stat-label">ACCURACY</span>
+                <span class="stat-value" id="accuracy">—</span>
+            </div>
+            <div class="stat-card accent">
+                <span class="stat-label">AVG RT</span>
+                <span class="stat-value" id="avgRT">—</span>
+            </div>
+            <div class="stat-card highlight">
+                <span class="stat-label">LAST RT</span>
+                <span class="stat-value" id="lastRT">—</span>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button class="btn-reset" onclick="location.reload()">
+                <span class="btn-icon">↺</span> Reset
+                <span class="btn-hint">Space</span>
+            </button>
+            <button class="btn-download" onclick="downloadData()">
+                <span class="btn-icon">↓</span> Export CSV
+            </button>
+        </div>
+    </div>
+
+    <div class="footer-bar">
+        <span>PRESS ANY KEY TO BEGIN</span>
+        <span id="trialCounter">TRIAL 0</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
